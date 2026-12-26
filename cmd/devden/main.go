@@ -1,7 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+
+	"github.com/gleanse/devden/internal/config"
+)
 
 func main() {
-	fmt.Println("\033[1;38;2;125;211;252mdevden\033[0m is alive")
+	cfg, err := config.Load()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "devden:", err)
+		os.Exit(1)
+	}
+	fmt.Printf("%+v\n", cfg)
 }

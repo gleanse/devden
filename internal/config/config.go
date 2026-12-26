@@ -1,0 +1,73 @@
+package config
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+type Config struct {
+	Name        string `json:"name"`
+	PromptName  string `json:"prompt_name"`
+	MainColor   string `json:"main_color"`
+	DeepColor   string `json:"deep_color"`
+	Avatar      string `json:"avatar"`
+	ProjectsDir string `json:"projects_dir"`
+}
+
+func Default() Config {
+	return Config{
+		Name:        "dev",
+		PromptName:  "devden",
+		MainColor:   "#7dd3fc",
+		DeepColor:   "#38bdf8",
+		Avatar:      "cat",
+		ProjectsDir: "~/projects",
+	}
+}
+
+func Path() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, ".config", "devden", "config.json"), nil
+}
+
+func Load() (Config, error) {
+	cfg := Default()
+
+	path, err := Path()
+	if err != nil {
+		return cfg, err
+	}
+
+	data, err := os.ReadFile(path)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return cfg, err
+	}
+	if err == nil {
+		// decoding over the defaults keeps any setting the file leaves out
+		if err := json.Unmarshal(data, &cfg); err != nil {
+			return Default(), fmt.Errorf("invalid config %s: %w", path, err)
+		}
+	}
+
+	cfg.ProjectsDir, err = expandHome(cfg.ProjectsDir)
+	return cfg, err
+}
+
+func expandHome(path string) (string, error) {
+	if path != "~" && !strings.HasPrefix(path, "~/") {
+		return path, nil
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return path, err
+	}
+	return filepath.Join(home, strings.TrimPrefix(path, "~")), nil
+}
