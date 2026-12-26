@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/gleanse/devden/internal/config"
+	"github.com/gleanse/devden/internal/welcome"
 )
 
 func main() {
@@ -13,5 +14,5 @@ func main() {
 		fmt.Fprintln(os.Stderr, "devden:", err)
 		os.Exit(1)
 	}
-	fmt.Printf("%+v\n", cfg)
+	welcome.Show(cfg)
 }

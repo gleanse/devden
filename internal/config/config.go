@@ -12,6 +12,7 @@ import (
 
 type Config struct {
 	Name        string `json:"name"`
+	Subtitle    string `json:"subtitle"`
 	PromptName  string `json:"prompt_name"`
 	MainColor   string `json:"main_color"`
 	DeepColor   string `json:"deep_color"`
@@ -22,6 +23,7 @@ type Config struct {
 func Default() Config {
 	return Config{
 		Name:        "dev",
+		Subtitle:    "den",
 		PromptName:  "devden",
 		MainColor:   "#7dd3fc",
 		DeepColor:   "#38bdf8",
