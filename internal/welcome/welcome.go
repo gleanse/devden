@@ -9,6 +9,7 @@ import (
 )
 
 func Show(cfg config.Config) {
+	clearScreen()
 	main := lipgloss.NewStyle().Foreground(lipgloss.Color(cfg.MainColor))
 	deep := lipgloss.NewStyle().Foreground(lipgloss.Color(cfg.DeepColor))
 	box := lipgloss.NewStyle().
@@ -20,6 +21,7 @@ func Show(cfg config.Config) {
 	printBanner(cfg.Name, main)
 	printBanner(cfg.Subtitle, deep)
 	printRecent(cfg.ProjectsDir, main, deep)
+	playAvatar(cfg)
 }
 
 func printBanner(text string, style lipgloss.Style) {

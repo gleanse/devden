@@ -16,6 +16,7 @@ type Config struct {
 	PromptName  string `json:"prompt_name"`
 	MainColor   string `json:"main_color"`
 	DeepColor   string `json:"deep_color"`
+	EyeColor    string `json:"eye_color"`
 	Avatar      string `json:"avatar"`
 	ProjectsDir string `json:"projects_dir"`
 }
@@ -27,6 +28,7 @@ func Default() Config {
 		PromptName:  "devden",
 		MainColor:   "#7dd3fc",
 		DeepColor:   "#38bdf8",
+		EyeColor:    "#0c4a6e",
 		Avatar:      "cat",
 		ProjectsDir: "~/projects",
 	}
