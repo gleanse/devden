@@ -19,6 +19,7 @@ func Show(cfg config.Config) {
 	lipgloss.Println(box.Render("✻ Welcome " + main.Bold(true).Render(cfg.Name)))
 	printBanner(cfg.Name, main)
 	printBanner(cfg.Subtitle, deep)
+	printRecent(cfg.ProjectsDir, main, deep)
 }
 
 func printBanner(text string, style lipgloss.Style) {
