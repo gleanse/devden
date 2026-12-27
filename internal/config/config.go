@@ -17,19 +17,22 @@ type Config struct {
 	MainColor   string `json:"main_color"`
 	DeepColor   string `json:"deep_color"`
 	EyeColor    string `json:"eye_color"`
+	ShadeColor  string `json:"shade_color"`
+	LightColor  string `json:"light_color"`
 	Avatar      string `json:"avatar"`
+	Animation   string `json:"animation"`
 	ProjectsDir string `json:"projects_dir"`
 }
 
+// colors left empty are worked out from the main color
 func Default() Config {
 	return Config{
 		Name:        "dev",
 		Subtitle:    "den",
 		PromptName:  "devden",
 		MainColor:   "#7dd3fc",
-		DeepColor:   "#38bdf8",
-		EyeColor:    "#0c4a6e",
 		Avatar:      "cat",
+		Animation:   "wag",
 		ProjectsDir: "~/projects",
 	}
 }
@@ -61,6 +64,7 @@ func Load() (Config, error) {
 		}
 	}
 
+	cfg.fillColors()
 	cfg.ProjectsDir, err = expandHome(cfg.ProjectsDir)
 	return cfg, err
 }

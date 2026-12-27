@@ -25,18 +25,14 @@ func clearScreen() {
 }
 
 func playAvatar(cfg config.Config) {
-	colors := map[byte]color.Color{
-		'B': lipgloss.Color(cfg.MainColor),
-		'S': lipgloss.Color(cfg.DeepColor),
-		'K': lipgloss.Color(cfg.EyeColor),
-	}
-	frames := avatar.Frames(cfg.Avatar)
+	colors := palette(cfg)
+	frames := avatar.Frames(cfg.Avatar, cfg.Animation)
 
 	fmt.Println()
 	defer fmt.Println()
 
 	if !isTerminal() {
-		lipgloss.Println(render(frames[0].Grid, colors))
+		lipgloss.Println(render(frames[len(frames)-1].Grid, colors))
 		return
 	}
 
@@ -61,6 +57,27 @@ func playAvatar(cfg config.Config) {
 	}
 }
 
+func palette(cfg config.Config) map[byte]color.Color {
+	hex := map[byte]string{
+		'B': cfg.MainColor,
+		'S': cfg.DeepColor,
+		'K': cfg.EyeColor,
+		'W': cfg.LightColor,
+		'h': cfg.ShadeColor,
+		'd': config.Shade(cfg.DeepColor),
+		'w': config.ShadeLight(cfg.LightColor),
+		// the laptop stays neutral so it suits any theme
+		'L': "#94a3b8",
+		'G': "#64748b",
+		'D': "#475569",
+	}
+	colors := make(map[byte]color.Color, len(hex))
+	for key, value := range hex {
+		colors[key] = lipgloss.Color(value)
+	}
+	return colors
+}
+
 // each terminal cell holds two grid rows using half blocks
 func render(grid []string, colors map[byte]color.Color) string {
 	var lines []string
@@ -73,7 +90,7 @@ func render(grid []string, colors map[byte]color.Color) string {
 			case top == '.' && bot == '.':
 				line.WriteString(" ")
 			case top == '.':
-				line.WriteString(style.Foreground(colors[bot]).Render("▄"))
+				line.WriteString(style.Foreground(colors[bot]).Reverse(true).Render("▀"))
 			case bot == '.':
 				line.WriteString(style.Foreground(colors[top]).Render("▀"))
 			default:
